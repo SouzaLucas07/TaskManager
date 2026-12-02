@@ -1,0 +1,71 @@
+/*package lucassouza.taskmanager.infrastructure.repository;
+
+import lucassouza.taskmanager.domain.Task;
+import lucassouza.taskmanager.domain.TaskId;
+import lucassouza.taskmanager.domain.TaskRepository;
+
+import java.util.*;
+
+public class InMemoryTaskRepository implements TaskRepository {
+    private final Map<String, Task> storage = new HashMap<>();
+    @Override
+    public Task save(Task task) {
+        storage.put(task.getId(),task);
+        return task;
+    }
+
+    @Override
+    public List<Task> findAll() {
+        return new ArrayList<>(storage.values());
+    }
+
+    @Override
+    public Optional<Task> findById(TaskId id) {
+
+        return Optional.ofNullable(storage.get(id));
+    }
+
+    @Override
+    public void delete(TaskId id) {
+        storage.remove(id);
+
+    }
+}
+*/
+package lucassouza.taskmanager.infrastructure.repository;
+
+import lucassouza.taskmanager.domain.Task;
+import lucassouza.taskmanager.domain.TaskId;
+import lucassouza.taskmanager.domain.TaskRepository;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+public class InMemoryTaskRepository implements TaskRepository {
+
+    private final Map<TaskId, Task> storage = new HashMap<>();
+
+    @Override
+    public Task save(Task task) {
+        storage.put(task.getId(), task);
+        return task;
+    }
+
+    @Override
+    public List<Task> findAll() {
+        return new ArrayList<>(storage.values());
+    }
+
+    @Override
+    public Optional<Task> findById(TaskId id) {
+        return Optional.ofNullable(storage.get(id));
+    }
+
+    @Override
+    public void delete(TaskId id) {
+        storage.remove(id);
+    }
+}
