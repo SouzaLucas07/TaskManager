@@ -37,6 +37,7 @@ package lucassouza.taskmanager.infrastructure.repository;
 import lucassouza.taskmanager.domain.Task;
 import lucassouza.taskmanager.domain.TaskId;
 import lucassouza.taskmanager.domain.TaskRepository;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,6 +45,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+@Repository
 public class InMemoryTaskRepository implements TaskRepository {
 
     private final Map<TaskId, Task> storage = new HashMap<>();
