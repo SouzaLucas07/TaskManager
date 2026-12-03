@@ -32,7 +32,7 @@ public class InMemoryTaskRepository implements TaskRepository {
     }
 }
 */
-package lucassouza.taskmanager.infrastructure.repository;
+package lucassouza.taskmanager.infrastructure.reposiroty;
 
 import lucassouza.taskmanager.domain.Task;
 import lucassouza.taskmanager.domain.TaskId;

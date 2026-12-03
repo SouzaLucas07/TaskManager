@@ -1,28 +1,3 @@
-/**package lucassouza.taskmanager.domain;
-
-import lombok.Getter;
-import lombok.Setter;
-import org.springframework.util.Assert;
-
-import java.util.Optional;
-
-@Getter
-@Setter
-public class Task {
-    private String id;
-    private String title;
-    private Optional<String> description;
-    private TaskStatus status;
-
-    public Task( String title, Optional<String> description) {
-        Assert.notNull(title, "title must not null");
-        this.id = String.valueOf(new TaskId());
-        this.title = title;
-        this.description = description;
-        this.status = TaskStatus.PENDING;
-    }
-}
-*/
 package lucassouza.taskmanager.domain;
 
 import lombok.Getter;
@@ -45,5 +20,11 @@ public class Task {
         this.title = title;
         this.description = description;
         this.status = TaskStatus.PENDING;
+    }
+
+    public void update(Optional<String> title, Optional<String> description, Optional<String> status) {
+        title.ifPresent(this::setTitle);
+        description.ifPresent(d -> this.setDescription(Optional.of(d)));
+        status.map(s -> TaskStatus.valueOf(s.trim().toUpperCase())).ifPresent(this::setStatus);
     }
 }

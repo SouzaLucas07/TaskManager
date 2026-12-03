@@ -1,6 +1,7 @@
-package lucassouza.taskmanager.infrastructure.repository;
+package lucassouza.taskmanager.infrastructure;
 
 import lucassouza.taskmanager.domain.*;
+import lucassouza.taskmanager.infrastructure.reposiroty.InMemoryTaskRepository;
 
 class InMemoryTaskRepositoryTest extends TaskRepositoryTest {
 
