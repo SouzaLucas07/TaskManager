@@ -1,4 +1,4 @@
-package lucassouza.taskmanager.infrastructure.reposiroty.reposnse;
+package lucassouza.taskmanager.infrastructure.http.reposnse;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import lucassouza.taskmanager.application.output.TaskOutPut;
